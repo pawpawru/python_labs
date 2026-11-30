@@ -30,7 +30,7 @@ def binary_search(sorted_nums, x) -> int:
             low = mid + 1
             
     return -1
-
+ 
 def two_sum_brute(nums, target) -> tuple[int, int] | None:
     """Ищет два числа с суммой target перебором пар.
 
@@ -58,3 +58,4 @@ def two_sum_fast(nums, target) -> tuple[int, int] | None:
         seen[num] = i
 
     return None
+

@@ -85,11 +85,20 @@ def student_from_dict(d: dict) -> dict:
         raise ValueError("Запись должна быть словарём")
 
     missing = set(STUDENT_FIELDS) - set(d)
-    extra   = set(d) - set(STUDENT_FIELDS)
+    extra = set(d) - set(STUDENT_FIELDS)
 
     if missing:
         raise ValueError(f"Отсутствуют обязательные ключи: {sorted(missing)}")
     if extra:
         raise ValueError(f"Лишние ключи в записи: {sorted(extra)}")
 
-    return make_student(d["fio"], d["birthdate"], d["group"], d["gpa"])
+    raw_gpa = d["gpa"]
+    if isinstance(raw_gpa, bool):
+        raise TypeError("Поле 'gpa' должно быть числом (не bool)")
+
+    try:
+        gpa = float(raw_gpa)
+    except (ValueError, TypeError) as exc:
+        raise ValueError(f"Некорректное значение gpa: {raw_gpa!r}") from exc
+
+    return make_student(d["fio"], d["birthdate"], d["group"], gpa)

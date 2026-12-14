@@ -1,8 +1,8 @@
 import argparse
 import sys
 
-from lab_8.models import make_student, format_student
-from lab_9.group import add_student, list_students, find_students, remove_student, update_student
+from src.lab_8.models import make_student, format_student
+from src.lab_9.group import add_student, list_students, find_students, remove_student, update_student
 
 DEFAULT_DB = "data/lab_9/samples/students.csv"
 

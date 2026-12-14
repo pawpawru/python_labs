@@ -1,8 +1,8 @@
 import csv
 from pathlib import Path
 
-from lab_4.io_txt_csv import write_csv
-from lab_8.models import STUDENT_FIELDS, student_from_dict, validate_student
+from src.lab_4.io_txt_csv import write_csv
+from src.lab_8.models import STUDENT_FIELDS, student_from_dict, validate_student
 
 
 def save_students(path: str | Path, students: list[dict]) -> None:
